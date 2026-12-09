@@ -1,0 +1,38 @@
+name: CEF server checks
+
+on:
+  pull_request:
+    paths:
+      - "server/**"
+      - "server-core/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/cef-server-check.yml"
+  push:
+    branches:
+      - master
+      - "feature/cef-auto-assets-sync"
+    paths:
+      - "server/**"
+      - "server-core/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/cef-server-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Check CEF server plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.93.0"
+      - uses: Swatinem/rust-cache@v2
+      - name: Check server plugin
+        run: cargo check -p cef-server --locked
+      - name: Run server tests
+        run: cargo test -p cef-server --locked
