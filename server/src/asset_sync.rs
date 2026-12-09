@@ -103,8 +103,11 @@ fn collect(root: &Path, dir: &Path, entries: &mut Vec<Entry>, total: &mut u64) -
             collect(root, &path, entries, total)?;
             continue;
         }
-        if !kind.is_file() || entries.len() >= MAX_FILES {
+        if !kind.is_file() {
             continue;
+        }
+        if entries.len() >= MAX_FILES {
+            return Err(std::io::Error::other("CEF asset count exceeds limit"));
         }
         let relative = path
             .strip_prefix(root)
@@ -116,7 +119,7 @@ fn collect(root: &Path, dir: &Path, entries: &mut Vec<Entry>, total: &mut u64) -
         }
         let metadata = item.metadata()?;
         if metadata.len() > MAX_FILE_BYTES {
-            continue;
+            return Err(std::io::Error::other("CEF asset exceeds per-file size limit"));
         }
         *total = total.saturating_add(metadata.len());
         if *total > MAX_TOTAL_BYTES {
