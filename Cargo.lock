@@ -274,6 +274,9 @@ version = "0.1.0"
 dependencies = [
  "cef-server-core",
  "samp",
+ "serde",
+ "serde_json",
+ "sha2",
  "tracing",
  "tracing-subscriber",
 ]
