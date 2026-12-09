@@ -1,7 +1,8 @@
-file(GLOB CXXBRIDGE_HEADERS
-	"${RUST_LIB_DIR}/build/cef-openmp-*/out/cxxbridge/include/cef-openmp/src/lib.rs.h"
+file(GLOB_RECURSE CXXBRIDGE_HEADERS
+	"${RUST_LIB_DIR}/build/*/out/cxxbridge/include/*/src/lib.rs.h"
 )
 
+list(FILTER CXXBRIDGE_HEADERS INCLUDE REGEX "/cef[-_]openmp/src/lib\\.rs\\.h$")
 list(LENGTH CXXBRIDGE_HEADERS CXXBRIDGE_HEADER_COUNT)
 if(CXXBRIDGE_HEADER_COUNT EQUAL 0)
 	message(FATAL_ERROR "Could not find generated cxxbridge header under ${RUST_LIB_DIR}/build")
