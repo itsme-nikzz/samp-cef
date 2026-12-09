@@ -13,6 +13,7 @@ use samp::prelude::*;
 use samp::{exec_public, initialize_plugin, native};
 
 mod utils;
+mod asset_sync;
 
 const PORT_OFFSET: u16 = 2;
 const LOG_LEVEL_ENV: &str = "SAMP_CEF_LOG_LEVEL";
@@ -41,6 +42,11 @@ impl CefPlugin {
 
         let port = crate::utils::parse_config_field("port").unwrap_or(7777);
         let addr = SocketAddr::from((ip, port + PORT_OFFSET));
+        if let Some(asset_port) = port.checked_add(3) {
+            asset_sync::start(SocketAddr::from((ip, asset_port)));
+        } else {
+            tracing::warn!(port, "CEF asset sync port overflow; asset sync disabled");
+        }
         let core = ServerCore::new(addr).unwrap_or_else(|error| panic!("{error}"));
 
         info!(%addr, "CEF server bound");
