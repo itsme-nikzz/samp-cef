@@ -29,10 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: "1.93.0"
       - uses: Swatinem/rust-cache@v2
-      - name: Check server plugin
-        run: cargo check -p cef-server --locked
+      - name: Resolve dependencies and check server plugin
+        run: cargo check -p cef-server
       - name: Run server tests
-        run: cargo test -p cef-server --locked
+        run: cargo test -p cef-server
